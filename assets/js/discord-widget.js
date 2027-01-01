@@ -6,6 +6,11 @@
   var TIMEOUT_MS = 5000;
   var REFRESH_MS = 60000;
   var MAX_AVATARS = 5;
+  // Discord widget.json does not flag bots. Match these usernames case-insensitively.
+  var BOT_USERNAMES = [
+    'carl-bot',
+    'NotifyMe'
+  ];
   var AVATAR_HOSTS = {
     'cdn.discordapp.com': true,
     'media.discordapp.net': true,
@@ -36,6 +41,15 @@
     }
   }
 
+  function isBotUsername(username) {
+    if (typeof username !== 'string' || !username) return false;
+    var needle = username.trim().toLowerCase();
+    for (var i = 0; i < BOT_USERNAMES.length; i++) {
+      if (needle === String(BOT_USERNAMES[i]).trim().toLowerCase()) return true;
+    }
+    return false;
+  }
+
   function parseWidget(data) {
     if (!data || typeof data !== 'object') return null;
     var count = data.presence_count;
@@ -44,13 +58,19 @@
 
     var name = typeof data.name === 'string' ? data.name.trim() : '';
     var avatars = [];
+    var botCount = 0;
     var members = Array.isArray(data.members) ? data.members : [];
-    for (var i = 0; i < members.length && avatars.length < MAX_AVATARS; i++) {
+    for (var i = 0; i < members.length; i++) {
       var member = members[i];
+      if (member && isBotUsername(member.username)) {
+        botCount += 1;
+        continue;
+      }
       var avatarUrl = member && member.avatar_url;
-      if (isSafeAvatarUrl(avatarUrl)) avatars.push(avatarUrl);
+      if (avatars.length < MAX_AVATARS && isSafeAvatarUrl(avatarUrl)) avatars.push(avatarUrl);
     }
 
+    count = Math.max(0, count - botCount);
     return { count: count, name: name, avatars: avatars };
   }
 
@@ -89,13 +109,18 @@
     hasLiveData = true;
   }
 
-  function showFallback() {
-    if (hasLiveData) return;
+  function showJoinOnly() {
     liveEl.hidden = true;
     root.classList.remove('is-live');
     countEl.textContent = '';
     nameEl.textContent = '';
     avatarsEl.textContent = '';
+    hasLiveData = false;
+  }
+
+  function showFallback() {
+    if (hasLiveData) return;
+    showJoinOnly();
   }
 
   function fetchWidget() {
@@ -122,7 +147,8 @@
       .then(function (data) {
         var parsed = parseWidget(data);
         if (parsed) {
-          showLive(parsed);
+          if (parsed.count > 0) showLive(parsed);
+          else showJoinOnly();
           lastFetchAt = Date.now();
         } else {
           showFallback();
