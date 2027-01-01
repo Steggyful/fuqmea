@@ -7,7 +7,12 @@
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.google-analytics.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
   <title>fuqmea.com • LEGAL</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=2.2.18">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.2.87">
   <style>
     .main-content > h1 {
       margin-bottom: 1.25rem;
@@ -124,13 +129,18 @@
 </head>
 <body>
   <header>
-    <a href="index.html" class="logo">FUQMEA.COM</a>
+    <a href="index.html" class="logo">
+      <picture>
+        <source type="image/webp" srcset="assets/images/brand/logo-240.webp 240w, assets/images/brand/logo-360.webp 360w, assets/images/brand/logo-480.webp 480w, assets/images/brand/logo-720.webp 720w" sizes="(max-width: 480px) 140px, (max-width: 1023px) 150px, 160px">
+        <img src="assets/images/brand/logo-360.png" alt="FUQMEA.COM" width="360" height="98">
+      </picture>
+    </a>
     <nav>
       <ul>
         <li><a href="index.html">HOME</a></li>
         <li><a href="memes.html">MEME VAULT</a></li>
         <li><a href="socials.html">SOCIALS</a></li>
-        <li><a href="giveaways.html">GIVEAWAYS</a></li>
+        <!-- Giveaways hidden for now. Restore: <li><a href="giveaways.html">GIVEAWAYS</a></li> -->
         <li><a href="games.html">GAMES</a></li>
       </ul>
     </nav>

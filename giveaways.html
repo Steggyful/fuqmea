@@ -3,28 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fuqmea giveaways - enter and vote on upcoming community giveaways">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Fuqmea giveaways are paused. No giveaways running right now.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fuqmea">
   <meta property="og:title" content="Fuqmea Giveaways">
-  <meta property="og:description" content="Enter and vote on upcoming community giveaways">
+  <meta property="og:description" content="No giveaways running right now.">
   <meta property="og:url" content="https://fuqmea.com/giveaways.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://fuqmea.com/assets/images/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fuqmea.com logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fuqmea.com/assets/images/brand/og-image.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://decapi.me https://www.tiktok.com https://docs.google.com https://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.google-analytics.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
   <title>fuqmea.com • GIVEAWAYS</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=2.2.18">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.2.87">
   <script src="assets/js/cookie-consent.js?v=1.0.0"></script>
 </head>
 <body>
   <header>
-    <a href="index.html" class="logo">FUQMEA.COM</a>
+    <a href="index.html" class="logo">
+      <picture>
+        <source type="image/webp" srcset="assets/images/brand/logo-240.webp 240w, assets/images/brand/logo-360.webp 360w, assets/images/brand/logo-480.webp 480w, assets/images/brand/logo-720.webp 720w" sizes="(max-width: 480px) 140px, (max-width: 1023px) 150px, 160px">
+        <img src="assets/images/brand/logo-360.png" alt="FUQMEA.COM" width="360" height="98">
+      </picture>
+    </a>
     
     <nav>
       <ul>
         <li><a href="index.html">HOME</a></li>
         <li><a href="memes.html">MEME VAULT</a></li>
         <li><a href="socials.html">SOCIALS</a></li>
-        <li><a href="giveaways.html">GIVEAWAYS</a></li>
+        <!-- Giveaways hidden for now. Restore: <li><a href="giveaways.html">GIVEAWAYS</a></li> -->
         <li><a href="games.html">GAMES</a></li>
       </ul>
     </nav>
@@ -48,6 +64,16 @@
 
   <div class="main-content">
     <h1>GIVEAWAYS</h1>
+    <p class="giveaways-paused">No giveaways running right now.</p>
+    <a href="index.html" class="button">BACK HOME</a>
+    <p class="credit">created by 
+  <a href="https://www.tiktok.com/@steggyful1" target="_blank" rel="noopener noreferrer">@steggyful1</a>
+</p>
+    <p class="legal-footer"><a href="legal.html">Legal</a></p>
+  </div>
+
+  <!--
+    Original giveaway page, kept for restore:
     <div class="giveaway-headline" aria-label="Help us decide">
       <span class="giveaway-flame" aria-hidden="true">🔥</span>
       <span class="giveaway-headline-text">HELP US DECIDE</span>
@@ -63,11 +89,7 @@
     <p style="font-size:1.2rem;margin-top:60px;opacity:0.8;">
       Your feedback shapes the giveaways we run on our streams.
     </p>
-    <p class="credit">created by 
-  <a href="https://www.tiktok.com/@steggyful1" target="_blank" rel="noopener noreferrer">@steggyful1</a>
-</p>
-    <p class="legal-footer"><a href="legal.html">Legal</a></p>
-  </div>
+  -->
 
   <script src="tools/extract-categories.js?v=1.0.1" defer></script>
   <script src="assets/js/hub.js?v=2.1.7" defer></script>
