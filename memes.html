@@ -19,18 +19,24 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://memes.fuqmea.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://decapi.me https://www.tiktok.com https://*.supabase.co https://memes.fuqmea.com https://www.google-analytics.com https://*.analytics.google.com https://*.google-analytics.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
   <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
   <title>fuqmea.com • MEME VAULT</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png">
   <link rel="preload" href="assets/images/gallery.json" as="fetch">
-  <link rel="stylesheet" href="assets/css/styles.css?v=2.3.4">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.3.5">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous" defer></script>
   <script src="assets/js/cookie-consent.js?v=1.0.0"></script>
 </head>
 <body>
   <header>
-    <a href="index.html" class="logo">FUQMEA.COM</a>
+    <a href="index.html" class="logo">
+      <picture>
+        <source type="image/webp" srcset="assets/images/brand/logo-240.webp 240w, assets/images/brand/logo-360.webp 360w, assets/images/brand/logo-480.webp 480w" sizes="(max-width: 768px) 132px, 180px">
+        <img src="assets/images/brand/logo-360.png" alt="FUQMEA.COM" width="360" height="98">
+      </picture>
+    </a>
     <nav>
       <ul>
         <li><a href="index.html">HOME</a></li>

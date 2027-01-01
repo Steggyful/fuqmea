@@ -569,6 +569,16 @@ header {
   transform: translateY(-50%);
   text-decoration: none;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.logo img {
+  display: block;
+  height: 3.1rem;
+  width: auto;
+  max-width: min(42vw, 240px);
 }
 
 .logo:visited {
@@ -1649,6 +1659,20 @@ h1 {
   margin: 0 0 1rem;
 }
 
+.home-hero-logo {
+  margin: 0 0 1rem;
+  line-height: 0;
+  text-shadow: none;
+}
+
+.home-hero-logo img {
+  display: block;
+  width: min(92vw, 680px);
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 18px rgba(57, 255, 20, 0.38));
+}
+
 .credit {
   opacity: 0.6;
   margin-top: 4rem;
@@ -2667,6 +2691,11 @@ h1 {
     justify-self: center;
   }
 
+  .logo img {
+    height: 2.35rem;
+    max-width: min(46vw, 200px);
+  }
+
   nav {
     width: 100%;
     order: 3;
@@ -2716,6 +2745,11 @@ h1 {
   .logo {
     font-size: 1.55rem;
     letter-spacing: 1px;
+  }
+
+  .logo img {
+    height: 2.1rem;
+    max-width: min(48vw, 180px);
   }
 
   nav {
@@ -2810,6 +2844,15 @@ h1 {
   .logo {
     font-size: 1.3rem;
     letter-spacing: 1px;
+  }
+
+  .logo img {
+    height: 1.75rem;
+    max-width: min(52vw, 156px);
+  }
+
+  .home-hero-logo img {
+    width: min(90vw, 520px);
   }
 
   nav ul {
@@ -3146,6 +3189,15 @@ h1 {
     text-align: center;
     grid-area: logo;
     justify-self: center;
+  }
+
+  .logo img {
+    height: 1.5rem;
+    max-width: min(54vw, 140px);
+  }
+
+  .home-hero-logo img {
+    width: min(88vw, 420px);
   }
 
   nav {
