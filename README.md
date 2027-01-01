@@ -7,6 +7,18 @@ Static **HTML / CSS / JavaScript** site (e.g. GitHub Pages). No bundler required
 | Path | Role |
 |------|------|
 | `*.html` | Pages (home, games, meme vault, socials, giveaways, legal, etc.) |
+
+## Giveaways (temporarily hidden)
+
+Giveaways are paused. `giveaways.html` and its CSS stay in the repo, but the page is not linked from the site, is marked `noindex`, and is omitted from `sitemap.xml`. Visiting `/giveaways.html` shows “No giveaways running right now.”
+
+To bring giveaways back:
+
+1. Restore the `GIVEAWAYS` nav item on every public page header.
+2. Restore the homepage `GIVEAWAYS` button.
+3. Restore the original giveaway page content in `giveaways.html`.
+4. Remove the `noindex` robots tag from `giveaways.html`.
+5. Add `https://fuqmea.com/giveaways.html` back to `sitemap.xml`.
 | `assets/css/` | Styles |
 | `assets/js/` | Shared UI (`hub.js`, games, cloud client) |
 | `assets/images/` | Memes and other images; **`assets/images/gallery.json`** is the meme manifest |
