@@ -69,17 +69,15 @@ def image_url(path: str) -> str:
     return BASE + urllib.parse.quote(path)
 
 
-def build_payload(path: str) -> dict:
-    name = meme_name(path)
+def build_payload(path: str, sequence: int) -> dict:
     return {
         "username": "Meme of the Day",
         "content": "<@&%s>" % ROLE_ID,
         "allowed_mentions": {"roles": [ROLE_ID]},
         "embeds": [
             {
-                "title": "\U0001F602 MEME OF THE DAY",
-                "description": "**%s**\nMore in the [Meme Vault](https://fuqmea.com/memes.html)"
-                % name,
+                "title": "\U0001F602 MEME OF THE DAY #%d" % sequence,
+                "description": "More in the [Meme Vault](https://fuqmea.com/memes.html)",
                 "color": 0x39FF14,
                 "image": {"url": image_url(path)},
                 "footer": {"text": "fuqmea.com"},
@@ -165,7 +163,8 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(posted_list, list):
         print("ERROR state 'posted' must be a list")
         return 1
-    posted = {p for p in posted_list if isinstance(p, str)}
+    posted_paths = [p for p in posted_list if isinstance(p, str)]
+    posted = set(posted_paths)
 
     last_date = state.get("last_posted_denver_date")
     if not force and last_date == denver_date:
@@ -186,12 +185,15 @@ def main(argv: list[str] | None = None) -> int:
         print("ERROR picked a meme that is already in posted state")
         return 1
 
-    payload = build_payload(pick)
+    # Sequence is the posted-list length after this meme is recorded, so the
+    # seeded 2027-01-01 post is #1 and the next Actions post is #2.
+    sequence = len(posted_paths) + 1
+    payload = build_payload(pick, sequence)
     name = meme_name(pick)
     remaining_after = len(pool) - 1
 
     if dry:
-        print("DRY-RUN would post:", name)
+        print("DRY-RUN would post: #%d %s" % (sequence, name))
         print("DRY-RUN image:", image_url(pick))
         print("DRY-RUN remaining after:", remaining_after)
         print("DRY-RUN payload:")
@@ -224,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
         print("ERROR posted to Discord but could not write state:", exc)
         return 1
 
-    print("POSTED %s | REMAINING %d" % (name, remaining_after))
+    print("POSTED #%d %s | REMAINING %d" % (sequence, name, remaining_after))
     return 0
 
 

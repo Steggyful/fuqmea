@@ -29,6 +29,7 @@ GitHub Actions posts one never-before-posted meme from `assets/images/gallery.js
 
 - **Schedule:** cron at 18:00 and 19:00 UTC so noon Denver is covered in both MDT and MST. A scheduled run posts only during the 12 o'clock hour in Denver, and never twice on the same Denver date.
 - **Gallery:** each run reads the checked-out `gallery.json`, so newly added vault images are eligible automatically.
+- **Embed:** title is `😂 MEME OF THE DAY #N`, where `N` is `len(posted)` after recording the new meme. The seeded 2027-01-01 post is `#1`, so the next post is `#2`. The description keeps the [Meme Vault](https://fuqmea.com/memes.html) link and does not include the file name.
 - **No repeats:** posted paths are stored in `posted_memes.json` on the **`meme-bot-state`** branch. That keeps daily commits off `main`, so GitHub Pages is not rebuilt on every post. Those daily commits also count as repository activity so GitHub does not disable the scheduled workflow for inactivity. The first successful post creates the branch from [`scripts/meme_of_day_state.seed.json`](scripts/meme_of_day_state.seed.json).
 - **Exhausted vault:** if every gallery meme has already been posted, the run fails with `EXHAUSTED` and sends nothing.
 
