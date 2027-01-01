@@ -2685,10 +2685,10 @@ h1 {
     position: static;
     transform: none;
     width: auto;
-    text-align: center;
+    text-align: left;
     order: 1;
     grid-area: logo;
-    justify-self: center;
+    justify-self: start;
   }
 
   .logo img {
@@ -2844,6 +2844,8 @@ h1 {
   .logo {
     font-size: 1.3rem;
     letter-spacing: 1px;
+    text-align: center;
+    justify-self: center;
   }
 
   .logo img {
