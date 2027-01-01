@@ -576,9 +576,9 @@ header {
 
 .logo img {
   display: block;
-  height: 3.1rem;
+  height: 3.35rem;
   width: auto;
-  max-width: min(42vw, 240px);
+  max-width: min(46vw, 290px);
 }
 
 .logo:visited {
@@ -2692,8 +2692,8 @@ h1 {
   }
 
   .logo img {
-    height: 2.35rem;
-    max-width: min(46vw, 200px);
+    height: 2.9rem;
+    max-width: min(42vw, 240px);
   }
 
   nav {
@@ -2748,8 +2748,8 @@ h1 {
   }
 
   .logo img {
-    height: 2.1rem;
-    max-width: min(48vw, 180px);
+    height: 2.55rem;
+    max-width: min(44vw, 210px);
   }
 
   nav {
@@ -2849,8 +2849,8 @@ h1 {
   }
 
   .logo img {
-    height: 1.75rem;
-    max-width: min(52vw, 156px);
+    height: 2.15rem;
+    max-width: min(48vw, 180px);
   }
 
   .home-hero-logo img {
@@ -3194,8 +3194,8 @@ h1 {
   }
 
   .logo img {
-    height: 1.5rem;
-    max-width: min(54vw, 140px);
+    height: 1.9rem;
+    max-width: min(50vw, 156px);
   }
 
   .home-hero-logo img {
