@@ -1,0 +1,99 @@
+name: Meme of the Day
+
+on:
+  schedule:
+    # 12:00 America/Denver is 18:00 UTC during MDT and 19:00 UTC during MST.
+    # The script posts only during the 12 o'clock hour in Denver, and only once
+    # per Denver calendar date.
+    - cron: "0 18 * * *"
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Post even if a meme already went out today (Denver date)"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Print the payload without posting or updating state"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meme-of-day
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load posted state
+        env:
+          STATE_BRANCH: meme-bot-state
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP"
+          if git ls-remote --exit-code --heads origin "$STATE_BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$STATE_BRANCH"
+            git show "origin/${STATE_BRANCH}:posted_memes.json" > "$RUNNER_TEMP/posted_memes.json"
+            echo "Loaded posted state from ${STATE_BRANCH}"
+          else
+            cp scripts/meme_of_day_state.seed.json "$RUNNER_TEMP/posted_memes.json"
+            echo "No ${STATE_BRANCH} branch yet; using seed state"
+          fi
+          cp "$RUNNER_TEMP/posted_memes.json" "$RUNNER_TEMP/posted_memes.before.json"
+
+      - name: Post meme of the day
+        env:
+          DISCORD_MEME_WEBHOOK: ${{ secrets.DISCORD_MEME_WEBHOOK }}
+          MEME_OF_DAY_EVENT: ${{ github.event_name }}
+          MEME_OF_DAY_FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+          MEME_OF_DAY_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--state "$RUNNER_TEMP/posted_memes.json")
+          if [ "${MEME_OF_DAY_DRY_RUN}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python3 scripts/meme_of_day.py "${args[@]}"
+
+      - name: Persist posted state
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        env:
+          STATE_BRANCH: meme-bot-state
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if cmp -s "$RUNNER_TEMP/posted_memes.json" "$RUNNER_TEMP/posted_memes.before.json"; then
+            echo "State unchanged; nothing to commit"
+            exit 0
+          fi
+
+          work="$RUNNER_TEMP/meme-state-repo"
+          rm -rf "$work"
+          repo_url="https://github.com/${GITHUB_REPOSITORY}.git"
+          auth_header="AUTHORIZATION: bearer ${GITHUB_TOKEN}"
+          if git ls-remote --exit-code --heads origin "$STATE_BRANCH" >/dev/null 2>&1; then
+            git -c "http.extraheader=${auth_header}" clone --branch "$STATE_BRANCH" \
+              --single-branch --depth 1 "$repo_url" "$work"
+          else
+            mkdir -p "$work"
+            git -C "$work" init
+            git -C "$work" checkout --orphan "$STATE_BRANCH"
+            git -C "$work" remote add origin "$repo_url"
+          fi
+
+          cp "$RUNNER_TEMP/posted_memes.json" "$work/posted_memes.json"
+          git -C "$work" config user.name "github-actions[bot]"
+          git -C "$work" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$work" add posted_memes.json
+          if git -C "$work" diff --cached --quiet; then
+            echo "State file matches remote; nothing to commit"
+            exit 0
+          fi
+          git -C "$work" commit -m "chore: record meme of the day [skip ci]"
+          git -C "$work" -c "http.extraheader=${auth_header}" push origin "HEAD:${STATE_BRANCH}"
