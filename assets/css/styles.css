@@ -576,21 +576,20 @@ header {
 
 .logo img {
   display: block;
-  height: 60px;
+  height: 38px;
   width: auto;
-  max-width: min(48vw, 280px);
-}
-
-@media (min-width: 1701px) {
-  header {
-    min-height: 76px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
+  max-width: min(42vw, 180px);
 }
 
 .logo:visited {
   color: var(--lime);
+}
+
+@media (min-width: 1024px) {
+  header {
+    min-height: 62px;
+    flex-wrap: nowrap;
+  }
 }
 
 nav ul {
@@ -2675,7 +2674,51 @@ h1 {
   margin-top: 1.5rem;
 }
 
-@media (max-width: 1700px) {
+/* Keep the slim one-row desktop header down through 1024px. */
+@media (max-width: 1365px) and (min-width: 1024px) {
+  header {
+    padding: 15px 4%;
+    flex-wrap: nowrap;
+  }
+
+  .logo {
+    left: 4%;
+  }
+
+  .logo img {
+    height: 38px;
+    max-width: min(28vw, 160px);
+  }
+
+  nav ul {
+    gap: 0.7rem;
+  }
+
+  nav a {
+    font-size: 1rem;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+
+  .discord-icon-link {
+    right: 4%;
+    width: 40px;
+    height: 40px;
+  }
+
+  @media (hover: hover) {
+    .discord-icon-link:hover {
+      transform: translateY(-50%) scale(1.08);
+    }
+  }
+
+  .discord-icon-small {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 1023px) {
   header {
     padding: 12px 4%;
     gap: 10px;
@@ -2700,8 +2743,8 @@ h1 {
   }
 
   .logo img {
-    height: 60px;
-    max-width: min(46vw, 260px);
+    height: 36px;
+    max-width: min(46vw, 160px);
   }
 
   nav {
@@ -2750,58 +2793,6 @@ h1 {
 
 /* ====================== MOBILE RESPONSIVE ====================== */
 @media (max-width: 1024px) {
-  .logo {
-    font-size: 1.55rem;
-    letter-spacing: 1px;
-  }
-
-  .logo img {
-    height: 56px;
-    max-width: min(44vw, 230px);
-  }
-
-  nav {
-    width: 100%;
-    order: 3;
-  }
-
-  nav ul {
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-    order: 3;
-  }
-
-  nav a {
-    font-size: 1rem;
-    padding: 6px 12px;
-    white-space: nowrap;
-  }
-
-  .discord-icon-link {
-    position: absolute;
-    transform: none;
-    width: 40px;
-    height: 40px;
-    order: 2;
-    right: 4%;
-    top: 10px;
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  @media (hover: hover) {
-    .discord-icon-link:hover {
-      transform: scale(1.08);
-    }
-  }
-
-  .discord-icon-small {
-    width: 24px;
-    height: 24px;
-  }
-
   .giveaway-headline {
     margin: 84px 0 48px;
     gap: 16px;
@@ -2857,8 +2848,8 @@ h1 {
   }
 
   .logo img {
-    height: 48px;
-    max-width: min(52vw, 200px);
+    height: 36px;
+    max-width: min(52vw, 160px);
   }
 
   .home-hero-logo img {
@@ -3202,8 +3193,8 @@ h1 {
   }
 
   .logo img {
-    height: 48px;
-    max-width: min(56vw, 196px);
+    height: 36px;
+    max-width: min(56vw, 150px);
   }
 
   .home-hero-logo img {
