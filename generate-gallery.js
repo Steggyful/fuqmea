@@ -14,9 +14,12 @@ const allowed = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
 const checkOnly = process.argv.includes('--check');
 
 function buildManifest() {
+  // Only top-level meme files belong in the vault. Subfolders such as
+  // assets/images/brand/, FiFi Bird/, slots/, and aura farm/ stay out.
   const files = fs
-    .readdirSync(imagesDir)
-    .filter((file) => allowed.includes(path.extname(file).toLowerCase()))
+    .readdirSync(imagesDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && allowed.includes(path.extname(entry.name).toLowerCase()))
+    .map((entry) => entry.name)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
 
   const images = files.map((name) => `assets/images/${name}`);
