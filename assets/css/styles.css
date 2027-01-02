@@ -921,6 +921,21 @@ nav a:focus-visible,
   display: none;
 }
 
+.gallery-load-sentinel {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+}
+
+.vault-more-btn {
+  display: none;
+}
+
+.filter-apply-label {
+  white-space: nowrap;
+}
+
 /* ====================== MEME VAULT FILTER (popover / bottom sheet) ====================== */
 
 .vault-hero-hint {
@@ -2831,6 +2846,32 @@ h1 {
   }
 }
 
+@media (max-width: 767px) {
+  .vault-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(57, 255, 20, 0.7);
+    background: transparent;
+    color: var(--lime);
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    padding: 6px 9px;
+    border-radius: 10px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  #vault-more-panel {
+    display: none;
+  }
+
+  #vault-more-panel.is-open {
+    display: flex;
+  }
+}
+
 @media (max-width: 768px) {
   header {
     border-bottom-width: 3px;
@@ -3362,6 +3403,80 @@ h1 {
   .vault-utility-btn {
     font-size: 0.68rem;
     padding: 3px 7px;
+  }
+
+  .vault-sticky-header {
+    top: 64px;
+    padding: 0.35rem 3% 0.35rem;
+  }
+
+  .vault-sticky-header h1 {
+    font-size: 0.95rem;
+    margin: 0 0 0.2rem;
+  }
+
+  .vault-controls--filter {
+    margin-bottom: 0.3rem;
+  }
+
+  .filter-toggle-btn {
+    padding: 5px 10px 5px 9px;
+    font-size: 0.72rem;
+  }
+
+  .filter-result-count {
+    margin: 0;
+    font-size: 0.72rem;
+  }
+
+  .vault-filter-bar {
+    gap: 0.25rem 0.5rem;
+    align-items: center;
+  }
+
+  .button-group {
+    gap: 0.3rem;
+  }
+
+  .button-group .vault-primary-btn,
+  .button-group #random-meme-btn,
+  .button-group #download-zip-btn {
+    font-size: 0.68rem !important;
+    padding: 5px 8px !important;
+  }
+
+  .vault-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(57, 255, 20, 0.7);
+    background: transparent;
+    color: var(--lime);
+    font-size: 0.68rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    padding: 5px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .vault-utility-row[hidden] {
+    display: none;
+  }
+
+  .vault-utility-row {
+    margin-top: 4px;
+  }
+
+  .games-hero {
+    margin-bottom: 0.7rem;
+    padding: 0.7rem 0.7rem 0.9rem;
+  }
+
+  .games-stage-balance {
+    margin-bottom: 0.55rem;
+    padding-bottom: 0.4rem;
   }
 
   h1 {

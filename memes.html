@@ -26,7 +26,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/brand/favicon-512.png?v=fifi1">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png?v=fifi1">
   <link rel="preload" href="assets/images/gallery.json" as="fetch">
-  <link rel="stylesheet" href="assets/css/styles.css?v=2.3.10">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.3.11">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous" defer></script>
   <script src="assets/js/cookie-consent.js?v=1.0.0"></script>
 </head>
@@ -99,8 +99,9 @@
         <button id="download-zip-btn" class="button vault-primary-btn" style="display:none;">
           DOWNLOAD ZIP
         </button>
+        <button id="vault-more-btn" type="button" class="vault-more-btn" aria-expanded="false" aria-controls="vault-more-panel">MORE</button>
       </div>
-      <div class="vault-utility-row">
+      <div class="vault-utility-row" id="vault-more-panel">
         <button id="select-all-btn" type="button" class="vault-utility-btn">Select all</button>
         <button id="selected-preview-btn" type="button" class="vault-utility-btn" style="display:none;">View selected</button>
         <button id="deselect-all-btn" type="button" class="vault-utility-btn" style="display:none;">Clear selected</button>
@@ -140,7 +141,7 @@
       </div>
       <footer class="filter-panel-foot">
         <button type="button" id="filter-clear-btn" class="filter-clear-btn">Clear all</button>
-        <button type="button" id="filter-apply-btn" class="filter-apply-btn">Show <span id="filter-apply-count">0</span> memes</button>
+        <button type="button" id="filter-apply-btn" class="filter-apply-btn"><span class="filter-apply-label">Show <span id="filter-apply-count">0</span> memes</span></button>
       </footer>
     </div>
   </div>
@@ -148,7 +149,7 @@
   <button id="scroll-top-btn" class="scroll-top-btn" aria-label="Back to top">&#8679;</button>
 
   <script src="tools/extract-categories.js?v=1.0.1" defer></script>
-  <script src="assets/js/hub.js?v=2.3.6" defer></script>
+  <script src="assets/js/hub.js?v=2.3.7" defer></script>
   <script src="assets/js/init.js?v=2.1.6" defer></script>
   <script src="assets/js/discord-link.js?v=1.0.0" defer></script>
 </body>
