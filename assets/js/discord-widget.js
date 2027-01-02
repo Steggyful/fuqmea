@@ -9,7 +9,8 @@
   // Discord widget.json does not flag bots. Match these usernames case-insensitively.
   var BOT_USERNAMES = [
     'carl-bot',
-    'NotifyMe'
+    'NotifyMe',
+    'Arcane'
   ];
   var AVATAR_HOSTS = {
     'cdn.discordapp.com': true,
