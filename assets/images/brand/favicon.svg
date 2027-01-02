@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fuqmea">
-  <circle cx="32" cy="32" r="31" fill="#050805"/>
-  <ellipse cx="32" cy="33" rx="27" ry="10" fill="none" stroke="#b5f20a" stroke-width="4" transform="rotate(-24 32 33)"/>
-  <circle cx="32" cy="32" r="17" fill="none" stroke="#c8f51c" stroke-width="4"/>
-  <ellipse cx="32" cy="32" rx="17" ry="6.2" fill="none" stroke="#39ff14" stroke-width="2.8"/>
-  <path d="M32 15v34" fill="none" stroke="#39ff14" stroke-width="2.8" stroke-linecap="round"/>
-</svg>
