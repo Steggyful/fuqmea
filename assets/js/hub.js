@@ -203,63 +203,180 @@ async function loadGalleryList() {
   return galleryListLoadPromise;
 }
 
-/** Above-fold-ish thumbnails load eagerly; rest stay lazy so mobile bandwidth isn't flooded. */
-const GALLERY_FIRST_EAGER = 12;
-const GALLERY_FETCH_PRIORITY_HIGH = 4;
+/** Render the vault in pages and only assign image URLs near the viewport. */
+const GALLERY_PAGE_SIZE = 16;
+const GALLERY_IMAGE_ROOT_MARGIN = '280px 0px';
+const GALLERY_PAGE_ROOT_MARGIN = '480px 0px';
+
+let galleryVisibleOrder = [];
+let galleryRenderedCount = 0;
+let galleryImageObserver = null;
+let galleryPageObserver = null;
+let gallerySentinel = null;
 
 function getFileType(src) {
   return /\.gif$/i.test(src) ? 'gif' : 'image';
+}
+
+function memeMatchesActiveFilter(src) {
+  const cats = extractCategories(src);
+  const type = getFileType(src);
+
+  let catMatches = filterState.categories.size === 0;
+  if (!catMatches) {
+    if (cats.length && cats.some((c) => filterState.categories.has(c))) catMatches = true;
+    if (!cats.length && filterState.categories.has('__other__')) catMatches = true;
+  }
+
+  const typeMatches = filterState.type === 'all' || filterState.type === type;
+  return catMatches && typeMatches;
+}
+
+function getFilteredGalleryOrder() {
+  return currentGalleryOrder.filter(memeMatchesActiveFilter);
+}
+
+function disconnectGalleryObservers() {
+  if (galleryImageObserver) {
+    galleryImageObserver.disconnect();
+    galleryImageObserver = null;
+  }
+  if (galleryPageObserver) {
+    galleryPageObserver.disconnect();
+    galleryPageObserver = null;
+  }
+  gallerySentinel = null;
+}
+
+function loadGalleryImage(img) {
+  if (!img || img.getAttribute('src')) return;
+  const src = img.dataset.src;
+  if (!src) return;
+  img.decoding = 'async';
+  img.loading = 'lazy';
+  img.src = src;
+}
+
+function ensureGalleryImageObserver() {
+  if (galleryImageObserver || typeof IntersectionObserver !== 'function') return galleryImageObserver;
+  galleryImageObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      loadGalleryImage(entry.target.querySelector('img'));
+      galleryImageObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: GALLERY_IMAGE_ROOT_MARGIN, threshold: 0.01 });
+  return galleryImageObserver;
+}
+
+function createMemeCard(src) {
+  const card = document.createElement('div');
+  card.className = 'meme-card';
+  card.dataset.src = src;
+  const displayName = filenameToDisplay(src);
+  const cats = extractCategories(src);
+  if (cats.length) {
+    card.dataset.categories = cats.join('|');
+    card.dataset.category = cats[0];
+  }
+  card.dataset.type = getFileType(src);
+  if (selected.has(src)) card.classList.add('selected');
+
+  const img = document.createElement('img');
+  img.dataset.src = src;
+  img.alt = displayName;
+  img.decoding = 'async';
+  img.addEventListener('click', function() { toggleSelect(this); });
+
+  const viewBtn = document.createElement('button');
+  viewBtn.type = 'button';
+  viewBtn.className = 'meme-view-btn';
+  viewBtn.textContent = 'VIEW';
+  viewBtn.setAttribute('aria-label', 'Open meme in lightbox');
+  viewBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const list = getFilteredGalleryOrder();
+    const index = list.indexOf(src);
+    if (index >= 0) openLightboxAt(index, list);
+  });
+
+  card.appendChild(img);
+  card.appendChild(viewBtn);
+
+  const observer = ensureGalleryImageObserver();
+  if (observer) observer.observe(card);
+  else loadGalleryImage(img);
+
+  return card;
+}
+
+function appendGalleryPage() {
+  const container = document.getElementById('gallery');
+  if (!container) return;
+
+  if (gallerySentinel) {
+    gallerySentinel.remove();
+    gallerySentinel = null;
+  }
+
+  const next = galleryVisibleOrder.slice(galleryRenderedCount, galleryRenderedCount + GALLERY_PAGE_SIZE);
+  next.forEach((src) => container.appendChild(createMemeCard(src)));
+  galleryRenderedCount += next.length;
+
+  if (galleryRenderedCount >= galleryVisibleOrder.length) return;
+
+  gallerySentinel = document.createElement('div');
+  gallerySentinel.className = 'gallery-load-sentinel';
+  gallerySentinel.setAttribute('aria-hidden', 'true');
+  container.appendChild(gallerySentinel);
+
+  if (typeof IntersectionObserver === 'function') {
+    if (!galleryPageObserver) {
+      galleryPageObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) appendGalleryPage();
+      }, { rootMargin: GALLERY_PAGE_ROOT_MARGIN, threshold: 0 });
+    }
+    galleryPageObserver.observe(gallerySentinel);
+  } else {
+    appendGalleryPage();
+  }
 }
 
 function renderGallery(memes) {
   const container = document.getElementById('gallery');
   if (!container) return;
 
-  // Clear container safely
+  disconnectGalleryObservers();
   container.innerHTML = '';
+  const source = Array.isArray(memes) && memes.length ? memes : currentGalleryOrder;
+  galleryVisibleOrder = source.filter(memeMatchesActiveFilter);
+  galleryRenderedCount = 0;
+  appendGalleryPage();
+}
 
-  // Create elements without using innerHTML to prevent XSS
-  memes.forEach((src, index) => {
-    const card = document.createElement('div');
-    card.className = 'meme-card';
-    card.dataset.src = src;
-    const displayName = filenameToDisplay(src);
-    const cats = extractCategories(src);
-    if (cats.length) {
-      card.dataset.categories = cats.join('|');
-      card.dataset.category = cats[0];
-    }
-    card.dataset.type = getFileType(src);
+function ensureMemeRendered(src) {
+  const index = galleryVisibleOrder.indexOf(src);
+  if (index < 0) return false;
+  while (galleryRenderedCount <= index && galleryRenderedCount < galleryVisibleOrder.length) {
+    appendGalleryPage();
+  }
+  return true;
+}
 
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = displayName;
-    if (index < GALLERY_FIRST_EAGER) {
-      img.loading = 'eager';
-      img.decoding = index === 0 ? 'sync' : 'async';
-      if (index < GALLERY_FETCH_PRIORITY_HIGH && 'fetchPriority' in img) {
-        img.fetchPriority = 'high';
-      }
-    } else {
-      img.loading = 'lazy';
-      img.decoding = 'async';
-    }
-    img.addEventListener('click', function() { toggleSelect(this); });
-
-    const viewBtn = document.createElement('button');
-    viewBtn.type = 'button';
-    viewBtn.className = 'meme-view-btn';
-    viewBtn.textContent = 'VIEW';
-    viewBtn.setAttribute('aria-label', 'Open meme in lightbox');
-    viewBtn.addEventListener('click', (event) => {
-      event.stopPropagation();
-      openLightboxAt(index, memes);
-    });
-    
-    card.appendChild(img);
-    card.appendChild(viewBtn);
-    container.appendChild(card);
-  });
+function syncOpenLightboxToFilter() {
+  const overlay = document.getElementById('meme-lightbox');
+  if (!overlay || !overlay.classList.contains('open')) return;
+  const list = getFilteredGalleryOrder();
+  if (!list.length) {
+    closeLightbox();
+    return;
+  }
+  const current = lightboxMemes[lightboxIndex];
+  let index = list.indexOf(current);
+  if (index < 0) index = 0;
+  lightboxMemes = list;
+  lightboxIndex = index;
+  syncLightbox();
 }
 
 // ====================== SEARCH + FILTER ======================
@@ -440,23 +557,10 @@ function initTypePills(memes) {
 }
 
 function applyFilters() {
-  document.querySelectorAll('.meme-card').forEach(card => {
-    const cats = (card.dataset.categories || '')
-      .split('|')
-      .filter(Boolean);
-    const type = card.dataset.type || 'image';
-
-    let catMatches = filterState.categories.size === 0;
-    if (!catMatches) {
-      if (cats.length && cats.some(c => filterState.categories.has(c))) catMatches = true;
-      if (!cats.length && filterState.categories.has('__other__')) catMatches = true;
-    }
-
-    const typeMatches = filterState.type === 'all' || filterState.type === type;
-    card.classList.toggle('hidden', !(catMatches && typeMatches));
-  });
+  renderGallery(currentGalleryOrder);
   updateCountDisplay();
   updateFilterSummary();
+  syncOpenLightboxToFilter();
 }
 
 function updateFilterSummary() {
@@ -465,7 +569,7 @@ function updateFilterSummary() {
   const applyCount = document.getElementById('filter-apply-count');
   const toggle = document.getElementById('filter-toggle-btn');
 
-  const visible = document.querySelectorAll('.meme-card:not(.hidden)').length;
+  const visible = getFilteredGalleryOrder().length;
 
   const nCat = filterState.categories.size;
   const typeExtra = filterState.type !== 'all';
@@ -543,8 +647,8 @@ function renderActivePills() {
 }
 
 function updateCountDisplay() {
-  const total = document.querySelectorAll('.meme-card').length;
-  const visible = document.querySelectorAll('.meme-card:not(.hidden)').length;
+  const total = currentGalleryOrder.length;
+  const visible = getFilteredGalleryOrder().length;
   const shortText = visible < total ? `${visible} of ${total} memes` : `${total} memes`;
 
   const el = document.getElementById('selected-count');
@@ -814,34 +918,71 @@ function setupFilterPanel() {
   window.addEventListener('scroll', onFilterPanelReposition, { capture: true, passive: true });
 }
 
+function setupVaultMoreToggle() {
+  const moreBtn = document.getElementById('vault-more-btn');
+  const panel = document.getElementById('vault-more-panel');
+  if (!moreBtn || !panel || moreBtn.dataset.wired === '1') return;
+  moreBtn.dataset.wired = '1';
+
+  const sync = () => {
+    const mobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+    if (!mobile) {
+      panel.classList.add('is-open');
+      moreBtn.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    const open = moreBtn.getAttribute('aria-expanded') === 'true';
+    panel.classList.toggle('is-open', open);
+  };
+
+  moreBtn.addEventListener('click', () => {
+    const open = moreBtn.getAttribute('aria-expanded') === 'true';
+    moreBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    sync();
+  });
+
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const handler = () => {
+      if (!mq.matches) moreBtn.setAttribute('aria-expanded', 'false');
+      sync();
+    };
+    if (mq.addEventListener) mq.addEventListener('change', handler);
+    else mq.addListener(handler);
+  }
+  sync();
+}
+
 async function initGallery() {
   const memes = await loadGalleryList();
   currentGalleryOrder = shuffleArray([...memes]);
   setupLightbox();
   setupSelectedPreviewModal();
-  renderGallery(currentGalleryOrder);
   loadFilterState();
   pruneFilterStateToMemes(currentGalleryOrder);
   buildFilterChips(currentGalleryOrder);
   initTypePills(currentGalleryOrder);
   setupFilterPanel();
-  applyFilters();
+  setupVaultMoreToggle();
+  renderGallery(currentGalleryOrder);
+  updateCountDisplay();
+  updateFilterSummary();
   renderActivePills();
 
   const randomBtn = document.getElementById('random-meme-btn');
   if (randomBtn) {
-    randomBtn.addEventListener('click', () => openRandomMeme(currentGalleryOrder));
+    randomBtn.addEventListener('click', () => openRandomMeme(getFilteredGalleryOrder()));
   }
 
   const shuffleBtn = document.getElementById('shuffle-meme-btn');
   if (shuffleBtn) {
     shuffleBtn.addEventListener('click', () => {
-      currentGalleryOrder = shuffleArray([...memes]);
+      currentGalleryOrder = shuffleArray([...currentGalleryOrder]);
       renderGallery(currentGalleryOrder);
       restoreSelectionAfterRender();
-      applyFilters();
       updateCountDisplay();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateFilterSummary();
+      window.scrollTo({ top: 0, behavior: 'auto' });
     });
   }
 
@@ -862,7 +1003,7 @@ async function initGallery() {
   }
 
   if (params.get('randomMeme') === '1') {
-    openRandomMeme(currentGalleryOrder, { jumpToCard: true });
+    openRandomMeme(getFilteredGalleryOrder(), { jumpToCard: true });
     // Consume one-time random trigger so refresh doesn't reopen repeatedly.
     params.delete('randomMeme');
     const nextQuery = params.toString();
@@ -1112,11 +1253,14 @@ async function downloadCurrentLightboxMeme() {
 }
 
 function scrollToMemeCard(src) {
+  ensureMemeRendered(src);
   const safeSrc = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(src) : src.replace(/"/g, '\\"');
   const targetCard = document.querySelector(`.meme-card[data-src="${safeSrc}"]`);
   if (!targetCard) return;
   // Jump directly to the card position (no animated scroll).
   targetCard.scrollIntoView({ behavior: 'auto', block: 'center' });
+  const img = targetCard.querySelector('img');
+  loadGalleryImage(img);
 }
 
 function openRandomMeme(memes, options = {}) {
@@ -1157,12 +1301,10 @@ window.deselectAll = function() {
 };
 
 window.selectAll = function() {
-  document.querySelectorAll('.meme-card').forEach(card => {
-    const src = card.dataset.src;
-    if (!src) return;
+  getFilteredGalleryOrder().forEach((src) => {
     selected.add(src);
-    card.classList.add('selected');
   });
+  restoreSelectionAfterRender();
   updateSelectedUI();
 };
 

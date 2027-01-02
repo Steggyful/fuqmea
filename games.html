@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon-192.png?v=fifi1">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/brand/favicon-512.png?v=fifi1">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png?v=fifi1">
-  <link rel="stylesheet" href="assets/css/styles.css?v=2.2.87">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.3.11">
   <script src="assets/js/cookie-consent.js?v=1.0.0"></script>
 </head>
 <body class="games-page">
@@ -94,193 +94,6 @@
           </div>
           <button type="button" class="games-stage-reset" id="games-reset-btn" title="Clears local FUQ snapshot, arcade streaks, daily and weekly quests, and the Recent runs log on this browser. Does not remove or alter a signed-in cloud account." aria-label="Reset local guest stats: balance snapshot, quests, streaks, and Recent runs log on this device">Reset guest / this device</button>
         </div>
-
-        <div class="games-daily-stage-wrap" aria-label="Daily bonus">
-          <p class="games-daily-stage-hint"><strong>+<span class="js-daily-bonus-display">—</span></strong> FUQ · daily</p>
-          <button type="button" class="button games-wallet-btn js-games-daily games-daily-stage-btn" id="games-daily-btn-stage">CLAIM DAILY</button>
-        </div>
-
-        <section class="games-rakeback-stage" aria-label="Rakeback">
-          <div class="games-rakeback-row">
-            <span class="games-rakeback-label">Rakeback pool</span>
-            <strong class="games-rakeback-val"><span class="js-rakeback-pool">0</span> FUQ</strong>
-          </div>
-          <div class="games-rakeback-row games-rakeback-row--life">
-            <span class="games-rakeback-label">Lifetime earned</span>
-            <strong class="games-rakeback-val"><span class="js-rakeback-lifetime">0</span> FUQ</strong>
-          </div>
-
-          <p class="games-rakeback-hint">Earn 10% rakeback on losses (signed-in players).</p>
-          <button type="button" class="button games-wallet-btn games-rakeback-btn" id="games-rakeback-claim" disabled>NO RAKEBACK YET</button>
-        </section>
-
-        <section class="games-cloud-panel" aria-labelledby="games-account-heading">
-          <div class="games-account-head-row">
-            <h2 id="games-account-heading" class="games-account-heading">ACCOUNT</h2>
-            <span class="games-account-status-chip" id="games-cloud-status" aria-live="polite">Cloud OFF</span>
-            <span class="games-cloud-build" id="games-cloud-build" aria-hidden="true"></span>
-          </div>
-          <p class="games-cloud-lead" id="games-cloud-lead-guest">Sign in to save your balance and leaderboard on the server. As a guest, play stays on this device only.</p>
-          <p class="games-cloud-signed-line" id="games-cloud-signed-line" hidden aria-live="polite"></p>
-          <div class="games-account-toolbar games-account-toolbar--guest" id="games-account-login-actions">
-            <div class="games-oauth-row" id="games-oauth-row" hidden>
-              <button type="button" class="button games-wallet-btn games-oauth-btn games-oauth-btn--google" id="games-oauth-google" hidden>
-                <span class="games-oauth-icon games-oauth-icon--google" aria-hidden="true">
-                  <svg viewBox="0 0 48 48" width="18" height="18" focusable="false"><path fill="#4285f4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34a853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#fbbc05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#ea4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-                </span>
-                <span>Continue with Google</span>
-              </button>
-              <button type="button" class="button games-wallet-btn games-oauth-btn games-oauth-btn--discord" id="games-oauth-discord" hidden>
-                <span class="games-oauth-icon games-oauth-icon--discord" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" focusable="false" fill="#5865F2"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>
-                </span>
-                <span>Continue with Discord</span>
-              </button>
-            </div>
-            <div id="games-cloud-email-block">
-              <details class="games-cloud-email-details" id="games-cloud-email-details">
-                <summary class="games-cloud-email-summary" id="games-cloud-email-summary">Sign in with email code</summary>
-                <form id="games-cloud-login-form" class="games-cloud-login-form" autocomplete="on">
-                  <label for="games-cloud-email" class="games-rakeback-label">Email</label>
-                  <input id="games-cloud-email" type="email" class="games-cloud-email" placeholder="you@example.com" required>
-                  <div class="games-cloud-actions">
-                    <button type="submit" class="button games-wallet-btn games-oauth-btn games-oauth-btn--email">
-                      <span class="games-oauth-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="16" height="16" focusable="false" fill="currentColor"><path d="M2 4h20v16H2V4zm10 9.5L4 6h16l-8 7.5z"/></svg>
-                      </span>
-                      <span>Email me a code</span>
-                    </button>
-                  </div>
-                </form>
-                <p class="games-cloud-auth-inline-msg" id="games-cloud-auth-inline-msg" role="status" aria-live="polite"></p>
-                <div id="games-cloud-otp-block" class="games-cloud-otp-block" hidden>
-                  <label for="games-cloud-otp-code" class="games-rakeback-label">Enter the 6-digit code</label>
-                  <div class="games-cloud-profile-row">
-                    <input id="games-cloud-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" class="games-cloud-email games-cloud-otp-input" placeholder="123456">
-                    <button type="button" class="button games-wallet-btn" id="games-cloud-otp-verify">Verify code</button>
-                  </div>
-                  <p class="games-history-hint">Didn’t get one? <button type="button" class="games-cloud-resend-link" id="games-cloud-otp-resend">Resend code</button></p>
-                </div>
-              </details>
-            </div>
-          </div>
-          <div id="games-cloud-profile-block" class="games-cloud-profile-block" hidden>
-            <div class="games-cloud-profile-line">
-              <div class="games-cloud-profile-summary">
-                <span class="games-rakeback-label">Leaderboard name</span>
-                <strong id="games-leaderboard-name-preview" class="games-cloud-profile-preview">—</strong>
-                <p class="games-history-hint games-cloud-profile-sub" id="games-display-name-sub"></p>
-              </div>
-              <button type="button" class="games-quest-toggle" id="games-display-name-toggle">Change</button>
-            </div>
-            <div id="games-display-name-editor" class="games-cloud-profile-editor" hidden>
-              <label for="games-display-name" class="games-rakeback-label">Display name (shown on leaderboard)</label>
-              <div class="games-cloud-profile-row">
-                <input id="games-display-name" type="text" class="games-cloud-email" maxlength="32" placeholder="2–32 characters" autocomplete="nickname">
-                <button type="button" class="button games-wallet-btn" id="games-display-name-save">Save name</button>
-                <button type="button" class="games-quest-toggle" id="games-display-name-cancel">Cancel</button>
-              </div>
-              <p class="games-history-hint" id="games-display-name-hint">Leave blank to use your handle.</p>
-            </div>
-            <div class="games-cloud-profile-line games-cloud-profile-line--pfp">
-              <div class="games-cloud-profile-summary games-pfp-summary">
-                <span class="games-rakeback-label">Profile picture</span>
-                <div id="games-pfp-preview" class="games-pfp-preview">
-                  <span id="games-pfp-placeholder" class="games-pfp-placeholder" aria-hidden="true"></span>
-                  <img id="games-pfp-img" class="games-pfp-img" src="" alt="" hidden>
-                </div>
-              </div>
-              <button type="button" class="games-quest-toggle" id="games-pfp-toggle">Choose</button>
-            </div>
-            <div id="games-pfp-editor" class="games-cloud-profile-editor games-pfp-editor" hidden>
-              <p class="games-history-hint" id="games-pfp-hint">Pick a meme — each one can only be claimed once. Yours glows.</p>
-              <div class="games-pfp-grid" id="games-pfp-grid"></div>
-              <button type="button" class="games-quest-toggle games-pfp-clear-btn" id="games-pfp-clear" hidden>Remove picture</button>
-            </div>
-          </div>
-          <div class="games-account-toolbar" id="games-account-toolbar" hidden>
-            <button type="button" class="button games-wallet-btn games-account-signout-btn" id="games-cloud-logout-btn">Sign out</button>
-          </div>
-          <p class="games-cloud-legal-hint"><a href="legal.html#privacy">Privacy</a> &middot; FUQ coins are fun tokens only, not cash.</p>
-          <p class="games-account-msg games-account-msg--panel" id="games-cloud-msg" role="status"></p>
-        </section>
-
-        <section class="games-leaderboard-panel" id="games-leaderboard-panel" aria-labelledby="games-leaderboard-title">
-          <div class="games-quest-panel-head games-lb-head-row">
-            <h2 id="games-leaderboard-title" class="games-daily-quests-heading">LEADERBOARD</h2>
-            <div class="games-cloud-actions">
-              <button type="button" class="games-quest-toggle" id="games-leaderboard-refresh" title="Refresh the visible board">Refresh</button>
-            </div>
-          </div>
-          <div class="games-lb-main-toolbar" role="tablist" aria-label="Leaderboard category">
-            <button type="button" class="games-quest-toggle games-lb-main-tab" id="games-leaderboard-main-arcade" role="tab" aria-selected="true" aria-controls="games-lb-pane-arcade">Arcade</button>
-            <button type="button" class="games-quest-toggle games-lb-main-tab" id="games-leaderboard-main-fifi" role="tab" aria-selected="false" aria-controls="games-lb-pane-fifi">FiFi Bird</button>
-          </div>
-          <div id="games-lb-pane-arcade" class="games-lb-pane" role="tabpanel" aria-labelledby="games-leaderboard-main-arcade">
-            <div class="games-cloud-actions games-lb-arcade-scopes">
-              <button type="button" class="games-quest-toggle" id="games-leaderboard-scope-alltime">All-time</button>
-              <button type="button" class="games-quest-toggle" id="games-leaderboard-scope-weekly">Weekly</button>
-            </div>
-            <div class="games-leaderboard-table-wrap">
-              <table class="games-leaderboard-table">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Name</th>
-                    <th id="games-lb-head-score">Wagered</th>
-                    <th id="games-lb-head-rounds">Rounds</th>
-                    <th id="games-lb-head-aura">Aura peak</th>
-                  </tr>
-                </thead>
-                <tbody id="games-leaderboard-body">
-                  <tr><td colspan="5">Loading leaderboard…</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div id="games-lb-pane-fifi" class="games-lb-pane" role="tabpanel" aria-labelledby="games-leaderboard-main-fifi" hidden>
-            <p class="games-lb-subhint">Best gaps cleared in a single run — signed-in scores are server-verified.</p>
-            <div class="games-leaderboard-table-wrap">
-              <table class="games-leaderboard-table games-fifi-lb-table">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Name</th>
-                    <th>Best gaps</th>
-                    <th>Games</th>
-                    <th>Lifetime gaps</th>
-                  </tr>
-                </thead>
-                <tbody id="games-fifi-leaderboard-body">
-                  <tr><td colspan="5">Open this tab to load.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <section class="games-daily-quests" aria-labelledby="daily-quests-title">
-          <div class="games-quest-panel-head">
-            <h2 id="daily-quests-title" class="games-daily-quests-heading">DAILY QUESTS <span id="daily-quests-summary" class="games-quest-summary">0/0</span></h2>
-            <button type="button" class="games-quest-toggle" id="daily-quests-toggle" aria-controls="daily-quests-body" aria-expanded="true">Collapse</button>
-          </div>
-          <div id="daily-quests-body" class="games-quest-body">
-            <p class="games-daily-quests-sub">Four daily quests rotate every day. Midnight reset · Mountain Time.</p>
-            <ul id="games-daily-quests-list" class="games-daily-quests-list"></ul>
-          </div>
-          <p id="daily-quests-closed-note" class="games-quest-closed-note" hidden>Come back tomorrow for more.</p>
-        </section>
-
-        <section class="games-weekly-quests" aria-labelledby="weekly-quests-title">
-          <div class="games-quest-panel-head">
-            <h2 id="weekly-quests-title" class="games-weekly-quests-heading">WEEKLY QUESTS <span id="weekly-quests-summary" class="games-quest-summary">0/0</span></h2>
-            <button type="button" class="games-quest-toggle" id="weekly-quests-toggle" aria-controls="weekly-quests-body" aria-expanded="true">Collapse</button>
-          </div>
-          <div id="weekly-quests-body" class="games-quest-body">
-            <p class="games-weekly-quests-sub">Two goals each week (resets Monday at midnight Mountain Time): stack a big round count, and rack up net FUQ winnings from machines only. Daily bonus / quest payouts don’t count.</p>
-            <ul id="games-weekly-quests-list" class="games-weekly-quests-list"></ul>
-          </div>
-        </section>
 
         <div class="games-tablist" role="tablist" aria-label="Arcade machines">
           <button type="button" class="games-tab games-tab--bj" role="tab" id="games-tab-bj" data-tab="bj" aria-controls="games-panel-bj" aria-selected="true" tabindex="0">BLACKJACK</button>
@@ -724,6 +537,193 @@
             <p id="fifi-bird-equipped" class="games-fifi-equipped">Equipped: OG Blue · Meadow</p>
           </section>
         </div>
+
+        <div class="games-daily-stage-wrap" aria-label="Daily bonus">
+          <p class="games-daily-stage-hint"><strong>+<span class="js-daily-bonus-display">—</span></strong> FUQ · daily</p>
+          <button type="button" class="button games-wallet-btn js-games-daily games-daily-stage-btn" id="games-daily-btn-stage">CLAIM DAILY</button>
+        </div>
+
+        <section class="games-rakeback-stage" aria-label="Rakeback">
+          <div class="games-rakeback-row">
+            <span class="games-rakeback-label">Rakeback pool</span>
+            <strong class="games-rakeback-val"><span class="js-rakeback-pool">0</span> FUQ</strong>
+          </div>
+          <div class="games-rakeback-row games-rakeback-row--life">
+            <span class="games-rakeback-label">Lifetime earned</span>
+            <strong class="games-rakeback-val"><span class="js-rakeback-lifetime">0</span> FUQ</strong>
+          </div>
+
+          <p class="games-rakeback-hint">Earn 10% rakeback on losses (signed-in players).</p>
+          <button type="button" class="button games-wallet-btn games-rakeback-btn" id="games-rakeback-claim" disabled>NO RAKEBACK YET</button>
+        </section>
+
+        <section class="games-cloud-panel" aria-labelledby="games-account-heading">
+          <div class="games-account-head-row">
+            <h2 id="games-account-heading" class="games-account-heading">ACCOUNT</h2>
+            <span class="games-account-status-chip" id="games-cloud-status" aria-live="polite">Cloud OFF</span>
+            <span class="games-cloud-build" id="games-cloud-build" aria-hidden="true"></span>
+          </div>
+          <p class="games-cloud-lead" id="games-cloud-lead-guest">Sign in to save your balance and leaderboard on the server. As a guest, play stays on this device only.</p>
+          <p class="games-cloud-signed-line" id="games-cloud-signed-line" hidden aria-live="polite"></p>
+          <div class="games-account-toolbar games-account-toolbar--guest" id="games-account-login-actions">
+            <div class="games-oauth-row" id="games-oauth-row" hidden>
+              <button type="button" class="button games-wallet-btn games-oauth-btn games-oauth-btn--google" id="games-oauth-google" hidden>
+                <span class="games-oauth-icon games-oauth-icon--google" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="18" height="18" focusable="false"><path fill="#4285f4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34a853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#fbbc05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#ea4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                </span>
+                <span>Continue with Google</span>
+              </button>
+              <button type="button" class="button games-wallet-btn games-oauth-btn games-oauth-btn--discord" id="games-oauth-discord" hidden>
+                <span class="games-oauth-icon games-oauth-icon--discord" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" focusable="false" fill="#5865F2"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>
+                </span>
+                <span>Continue with Discord</span>
+              </button>
+            </div>
+            <div id="games-cloud-email-block">
+              <details class="games-cloud-email-details" id="games-cloud-email-details">
+                <summary class="games-cloud-email-summary" id="games-cloud-email-summary">Sign in with email code</summary>
+                <form id="games-cloud-login-form" class="games-cloud-login-form" autocomplete="on">
+                  <label for="games-cloud-email" class="games-rakeback-label">Email</label>
+                  <input id="games-cloud-email" type="email" class="games-cloud-email" placeholder="you@example.com" required>
+                  <div class="games-cloud-actions">
+                    <button type="submit" class="button games-wallet-btn games-oauth-btn games-oauth-btn--email">
+                      <span class="games-oauth-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="16" height="16" focusable="false" fill="currentColor"><path d="M2 4h20v16H2V4zm10 9.5L4 6h16l-8 7.5z"/></svg>
+                      </span>
+                      <span>Email me a code</span>
+                    </button>
+                  </div>
+                </form>
+                <p class="games-cloud-auth-inline-msg" id="games-cloud-auth-inline-msg" role="status" aria-live="polite"></p>
+                <div id="games-cloud-otp-block" class="games-cloud-otp-block" hidden>
+                  <label for="games-cloud-otp-code" class="games-rakeback-label">Enter the 6-digit code</label>
+                  <div class="games-cloud-profile-row">
+                    <input id="games-cloud-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" class="games-cloud-email games-cloud-otp-input" placeholder="123456">
+                    <button type="button" class="button games-wallet-btn" id="games-cloud-otp-verify">Verify code</button>
+                  </div>
+                  <p class="games-history-hint">Didn’t get one? <button type="button" class="games-cloud-resend-link" id="games-cloud-otp-resend">Resend code</button></p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div id="games-cloud-profile-block" class="games-cloud-profile-block" hidden>
+            <div class="games-cloud-profile-line">
+              <div class="games-cloud-profile-summary">
+                <span class="games-rakeback-label">Leaderboard name</span>
+                <strong id="games-leaderboard-name-preview" class="games-cloud-profile-preview">—</strong>
+                <p class="games-history-hint games-cloud-profile-sub" id="games-display-name-sub"></p>
+              </div>
+              <button type="button" class="games-quest-toggle" id="games-display-name-toggle">Change</button>
+            </div>
+            <div id="games-display-name-editor" class="games-cloud-profile-editor" hidden>
+              <label for="games-display-name" class="games-rakeback-label">Display name (shown on leaderboard)</label>
+              <div class="games-cloud-profile-row">
+                <input id="games-display-name" type="text" class="games-cloud-email" maxlength="32" placeholder="2–32 characters" autocomplete="nickname">
+                <button type="button" class="button games-wallet-btn" id="games-display-name-save">Save name</button>
+                <button type="button" class="games-quest-toggle" id="games-display-name-cancel">Cancel</button>
+              </div>
+              <p class="games-history-hint" id="games-display-name-hint">Leave blank to use your handle.</p>
+            </div>
+            <div class="games-cloud-profile-line games-cloud-profile-line--pfp">
+              <div class="games-cloud-profile-summary games-pfp-summary">
+                <span class="games-rakeback-label">Profile picture</span>
+                <div id="games-pfp-preview" class="games-pfp-preview">
+                  <span id="games-pfp-placeholder" class="games-pfp-placeholder" aria-hidden="true"></span>
+                  <img id="games-pfp-img" class="games-pfp-img" src="" alt="" hidden>
+                </div>
+              </div>
+              <button type="button" class="games-quest-toggle" id="games-pfp-toggle">Choose</button>
+            </div>
+            <div id="games-pfp-editor" class="games-cloud-profile-editor games-pfp-editor" hidden>
+              <p class="games-history-hint" id="games-pfp-hint">Pick a meme — each one can only be claimed once. Yours glows.</p>
+              <div class="games-pfp-grid" id="games-pfp-grid"></div>
+              <button type="button" class="games-quest-toggle games-pfp-clear-btn" id="games-pfp-clear" hidden>Remove picture</button>
+            </div>
+          </div>
+          <div class="games-account-toolbar" id="games-account-toolbar" hidden>
+            <button type="button" class="button games-wallet-btn games-account-signout-btn" id="games-cloud-logout-btn">Sign out</button>
+          </div>
+          <p class="games-cloud-legal-hint"><a href="legal.html#privacy">Privacy</a> &middot; FUQ coins are fun tokens only, not cash.</p>
+          <p class="games-account-msg games-account-msg--panel" id="games-cloud-msg" role="status"></p>
+        </section>
+
+        <section class="games-leaderboard-panel" id="games-leaderboard-panel" aria-labelledby="games-leaderboard-title">
+          <div class="games-quest-panel-head games-lb-head-row">
+            <h2 id="games-leaderboard-title" class="games-daily-quests-heading">LEADERBOARD</h2>
+            <div class="games-cloud-actions">
+              <button type="button" class="games-quest-toggle" id="games-leaderboard-refresh" title="Refresh the visible board">Refresh</button>
+            </div>
+          </div>
+          <div class="games-lb-main-toolbar" role="tablist" aria-label="Leaderboard category">
+            <button type="button" class="games-quest-toggle games-lb-main-tab" id="games-leaderboard-main-arcade" role="tab" aria-selected="true" aria-controls="games-lb-pane-arcade">Arcade</button>
+            <button type="button" class="games-quest-toggle games-lb-main-tab" id="games-leaderboard-main-fifi" role="tab" aria-selected="false" aria-controls="games-lb-pane-fifi">FiFi Bird</button>
+          </div>
+          <div id="games-lb-pane-arcade" class="games-lb-pane" role="tabpanel" aria-labelledby="games-leaderboard-main-arcade">
+            <div class="games-cloud-actions games-lb-arcade-scopes">
+              <button type="button" class="games-quest-toggle" id="games-leaderboard-scope-alltime">All-time</button>
+              <button type="button" class="games-quest-toggle" id="games-leaderboard-scope-weekly">Weekly</button>
+            </div>
+            <div class="games-leaderboard-table-wrap">
+              <table class="games-leaderboard-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th id="games-lb-head-score">Wagered</th>
+                    <th id="games-lb-head-rounds">Rounds</th>
+                    <th id="games-lb-head-aura">Aura peak</th>
+                  </tr>
+                </thead>
+                <tbody id="games-leaderboard-body">
+                  <tr><td colspan="5">Loading leaderboard…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div id="games-lb-pane-fifi" class="games-lb-pane" role="tabpanel" aria-labelledby="games-leaderboard-main-fifi" hidden>
+            <p class="games-lb-subhint">Best gaps cleared in a single run — signed-in scores are server-verified.</p>
+            <div class="games-leaderboard-table-wrap">
+              <table class="games-leaderboard-table games-fifi-lb-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Best gaps</th>
+                    <th>Games</th>
+                    <th>Lifetime gaps</th>
+                  </tr>
+                </thead>
+                <tbody id="games-fifi-leaderboard-body">
+                  <tr><td colspan="5">Open this tab to load.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="games-daily-quests" aria-labelledby="daily-quests-title">
+          <div class="games-quest-panel-head">
+            <h2 id="daily-quests-title" class="games-daily-quests-heading">DAILY QUESTS <span id="daily-quests-summary" class="games-quest-summary">0/0</span></h2>
+            <button type="button" class="games-quest-toggle" id="daily-quests-toggle" aria-controls="daily-quests-body" aria-expanded="true">Collapse</button>
+          </div>
+          <div id="daily-quests-body" class="games-quest-body">
+            <p class="games-daily-quests-sub">Four daily quests rotate every day. Midnight reset · Mountain Time.</p>
+            <ul id="games-daily-quests-list" class="games-daily-quests-list"></ul>
+          </div>
+          <p id="daily-quests-closed-note" class="games-quest-closed-note" hidden>Come back tomorrow for more.</p>
+        </section>
+
+        <section class="games-weekly-quests" aria-labelledby="weekly-quests-title">
+          <div class="games-quest-panel-head">
+            <h2 id="weekly-quests-title" class="games-weekly-quests-heading">WEEKLY QUESTS <span id="weekly-quests-summary" class="games-quest-summary">0/0</span></h2>
+            <button type="button" class="games-quest-toggle" id="weekly-quests-toggle" aria-controls="weekly-quests-body" aria-expanded="true">Collapse</button>
+          </div>
+          <div id="weekly-quests-body" class="games-quest-body">
+            <p class="games-weekly-quests-sub">Two goals each week (resets Monday at midnight Mountain Time): stack a big round count, and rack up net FUQ winnings from machines only. Daily bonus / quest payouts don’t count.</p>
+            <ul id="games-weekly-quests-list" class="games-weekly-quests-list"></ul>
+          </div>
+        </section>
       </div>
     </div>
 
